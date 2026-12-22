@@ -34,3 +34,17 @@ jobs:
         env:
           VITE_BASE_PATH: /
         run: pnpm -F @notux/web build
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Report existing debt without blocking typecheck and build.
+      - name: Report high or critical pnpm vulnerabilities
+        continue-on-error: true
+        run: pnpm audit --audit-level high
